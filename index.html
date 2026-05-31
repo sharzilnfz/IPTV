@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+  <title>FIFA World Cup 2026 – Live Schedule</title>
+  <meta name="description" content="FIFA World Cup 2026 daily match schedule. Watch live matches via IPTV with one tap. All 104 matches across USA, Canada & Mexico." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- HEADER -->
+  <header id="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">⚽</span>
+        <div class="logo-text">
+          <span class="logo-main">WC 2026</span>
+          <span class="logo-sub">Live Schedule</span>
+        </div>
+      </div>
+      <nav class="nav-tabs" id="nav-tabs">
+        <button class="nav-tab active" data-view="schedule">Schedule</button>
+        <button class="nav-tab" data-view="today">Today</button>
+        <button class="nav-tab admin-btn" id="admin-nav-btn">⚙ Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <div class="hero" id="hero-section">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+      <div class="hero-title">FIFA World Cup 2026™</div>
+      <div class="hero-dates">June 11 – July 19, 2026 &nbsp;|&nbsp; USA · Canada · Mexico &nbsp;|&nbsp; 🕐 All times in BDT (Bangladesh Time)</div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-n">48</span><span class="stat-l">Teams</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-n">104</span><span class="stat-l">Matches</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-n">16</span><span class="stat-l">Cities</span></div>
+      </div>
+    </div>
+    <div class="hero-countdown" id="hero-countdown">
+      <div class="countdown-label">Tournament starts in</div>
+      <div class="countdown-timer" id="countdown-timer">
+        <div class="c-unit"><span class="c-num" id="c-days">00</span><span class="c-lbl">days</span></div>
+        <span class="c-sep">:</span>
+        <div class="c-unit"><span class="c-num" id="c-hours">00</span><span class="c-lbl">hrs</span></div>
+        <span class="c-sep">:</span>
+        <div class="c-unit"><span class="c-num" id="c-mins">00</span><span class="c-lbl">min</span></div>
+        <span class="c-sep">:</span>
+        <div class="c-unit"><span class="c-num" id="c-secs">00</span><span class="c-lbl">sec</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATE FILTER BAR -->
+  <div class="date-filter-wrapper" id="date-filter-wrapper">
+    <div class="date-filter" id="date-filter"></div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="main-content">
+    <div class="schedule-view" id="schedule-view">
+      <div id="matches-container"></div>
+    </div>
+  </main>
+
+  <!-- STREAM MODAL -->
+  <div class="modal-overlay" id="stream-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      <div class="modal-match-info">
+        <div class="modal-teams" id="modal-teams"></div>
+        <div class="modal-meta" id="modal-meta"></div>
+      </div>
+      <div class="modal-stream-section">
+        <div class="stream-icon">📺</div>
+        <h3 id="modal-title">Watch Live Stream</h3>
+        <p class="modal-desc" id="modal-desc">Tap the button below to open this match in VLC Media Player</p>
+        <a class="vlc-btn" id="vlc-btn" href="#" target="_blank" id="vlc-link">
+          <span class="vlc-icon">▶</span>
+          <span>Open in VLC</span>
+        </a>
+        <div class="stream-url-box" id="stream-url-box">
+          <span class="stream-url-label">Stream URL</span>
+          <code class="stream-url-text" id="stream-url-text"></code>
+          <button class="copy-btn" id="copy-btn" onclick="copyStreamUrl()">Copy</button>
+        </div>
+        <p class="no-stream-msg" id="no-stream-msg" style="display:none">
+          🔒 Stream link not yet available.<br/>Check back closer to match time.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL -->
+  <div class="modal-overlay" id="admin-modal" role="dialog" aria-modal="true">
+    <div class="modal-card admin-modal-card">
+      <button class="modal-close" id="admin-modal-close" aria-label="Close">✕</button>
+      <div id="admin-login-section">
+        <h2 class="admin-title">🔐 Admin Login</h2>
+        <p class="admin-subtitle">Enter password to manage stream links</p>
+        <div class="admin-form">
+          <input type="password" id="admin-password-input" class="admin-input" placeholder="Enter admin password" />
+          <button class="admin-submit-btn" onclick="adminLogin()">Login</button>
+          <p class="admin-error" id="admin-error" style="display:none">Incorrect password. Try again.</p>
+        </div>
+      </div>
+      <div id="admin-panel-section" style="display:none">
+        <div class="admin-header">
+          <h2 class="admin-title">⚙ Stream Link Manager</h2>
+          <button class="admin-logout-btn" onclick="adminLogout()">Logout</button>
+        </div>
+        <p class="admin-subtitle">Set M3U/stream URLs for each match. Click Save after editing.</p>
+        <div class="admin-search">
+          <input type="text" id="admin-search-input" class="admin-input" placeholder="🔍 Search matches..." oninput="filterAdminMatches()" />
+        </div>
+        <div id="admin-matches-list" class="admin-matches-list"></div>
+        <div class="admin-actions">
+          <button class="admin-save-btn" onclick="saveAllLinks()">💾 Save All Links</button>
+          <button class="admin-export-btn" onclick="exportLinks()">📤 Export JSON</button>
+          <label class="admin-import-label">
+            📥 Import JSON
+            <input type="file" accept=".json" onchange="importLinks(event)" style="display:none" />
+          </label>
+        </div>
+        <div class="admin-saved-msg" id="admin-saved-msg" style="display:none">✅ Saved successfully!</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
