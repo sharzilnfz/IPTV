@@ -1,10 +1,11 @@
 // ═══════════════════════════════════════════════════════════════════
 //  FIFA WORLD CUP 2026 – Schedule App
 //  All times in Bangladesh Time (BDT, UTC+6)
-//  Admin password: admin2026
 // ═══════════════════════════════════════════════════════════════════
 
-const ADMIN_PASSWORD = 'admin2026';
+// Fixed live stream URL for all matches
+const STREAM_URL = 'https://himelhimuishere.pages.dev/fwc2k26.m3u8';
+
 // First match: June 12, 2026 at 1:00 AM BDT.
 // BDT = UTC+6, so June 12, 1:00 AM BDT is equivalent to June 11, 7:00 PM (19:00:00) UTC.
 const TOURNAMENT_START = new Date('2026-06-11T19:00:00Z');
@@ -14,8 +15,6 @@ const TOURNAMENT_START = new Date('2026-06-11T19:00:00Z');
 // ═══════════════════════════════════════════════════════════════════
 
 const MATCHES = [
-  // ── GROUP STAGE ─────────────────────────────────────────────────
-  // June 12, 2026
   {
     id: 'm001',
     date: '2026-06-12',
@@ -31,21 +30,19 @@ const MATCHES = [
     id: 'm002',
     date: '2026-06-12',
     time: '08:00',
-    team1: 'South Korea',
-    team2: 'UEFA playoff D: Denmark/Czech Republic/Ireland/North Macedonia',
+    team1: 'Korea Republic',
+    team2: 'Czechia',
     venue: 'Estadio Akron',
     city: 'Guadalajara',
     group: 'Group A',
     stage: 'Group Stage',
   },
-
-  // June 13, 2026
   {
     id: 'm003',
     date: '2026-06-13',
     time: '01:00',
     team1: 'Canada',
-    team2: 'UEFA playoff A: Italy/Wales/Bosnia Herzegovina/Northern Ireland',
+    team2: 'Bosnia and Herzegovina',
     venue: 'BMO Field',
     city: 'Toronto',
     group: 'Group B',
@@ -64,17 +61,15 @@ const MATCHES = [
   },
   {
     id: 'm005',
-    date: '2026-06-13',
+    date: '2026-06-14',
     time: '10:00',
     team1: 'Australia',
-    team2: 'UEFA playoff C: Turkey/Slovakia/Kosovo/Romania',
-    venue: 'BMO Field',
+    team2: 'Türkiye',
+    venue: 'BC Place',
     city: 'Vancouver',
     group: 'Group D',
     stage: 'Group Stage',
   },
-
-  // June 14, 2026
   {
     id: 'm006',
     date: '2026-06-14',
@@ -119,8 +114,6 @@ const MATCHES = [
     group: 'Group E',
     stage: 'Group Stage',
   },
-
-  // June 15, 2026
   {
     id: 'm010',
     date: '2026-06-15',
@@ -136,7 +129,7 @@ const MATCHES = [
     id: 'm011',
     date: '2026-06-15',
     time: '05:00',
-    team1: 'Ivory Coast',
+    team1: "Côte d'Ivoire",
     team2: 'Ecuador',
     venue: 'Lincoln Financial Field',
     city: 'Philadelphia',
@@ -147,7 +140,7 @@ const MATCHES = [
     id: 'm012',
     date: '2026-06-15',
     time: '08:00',
-    team1: 'UEFA playoff B: Ukraine/Poland/Albania/Sweden',
+    team1: 'Sweden',
     team2: 'Tunisia',
     venue: 'Estadio BBVA',
     city: 'Monterrey',
@@ -159,14 +152,12 @@ const MATCHES = [
     date: '2026-06-15',
     time: '22:00',
     team1: 'Spain',
-    team2: 'Cape Verde',
+    team2: 'Cabo Verde',
     venue: 'Mercedes-Benz Stadium',
     city: 'Atlanta',
     group: 'Group H',
     stage: 'Group Stage',
   },
-
-  // June 16, 2026
   {
     id: 'm014',
     date: '2026-06-16',
@@ -193,7 +184,7 @@ const MATCHES = [
     id: 'm016',
     date: '2026-06-16',
     time: '07:00',
-    team1: 'Iran',
+    team1: 'IR Iran',
     team2: 'New Zealand',
     venue: 'SoFi Stadium',
     city: 'Los Angeles',
@@ -202,7 +193,7 @@ const MATCHES = [
   },
   {
     id: 'm017',
-    date: '2026-06-16',
+    date: '2026-06-17',
     time: '10:00',
     team1: 'Austria',
     team2: 'Jordan',
@@ -211,8 +202,6 @@ const MATCHES = [
     group: 'Group J',
     stage: 'Group Stage',
   },
-
-  // June 17, 2026
   {
     id: 'm018',
     date: '2026-06-17',
@@ -228,7 +217,7 @@ const MATCHES = [
     id: 'm019',
     date: '2026-06-17',
     time: '04:00',
-    team1: 'FIFA playoff 2: Iraq/Bolivia/Suriname',
+    team1: 'Iraq',
     team2: 'Norway',
     venue: 'Gillette Stadium',
     city: 'Boston',
@@ -251,14 +240,12 @@ const MATCHES = [
     date: '2026-06-17',
     time: '23:00',
     team1: 'Portugal',
-    team2: 'FIFA playoff 1: DR Congo/Jamaica/New Caledonia',
+    team2: 'Congo DR',
     venue: 'NRG Stadium',
     city: 'Houston',
     group: 'Group K',
     stage: 'Group Stage',
   },
-
-  // June 18, 2026
   {
     id: 'm022',
     date: '2026-06-18',
@@ -296,21 +283,19 @@ const MATCHES = [
     id: 'm025',
     date: '2026-06-18',
     time: '22:00',
-    team1: 'TBD',
+    team1: 'Czechia',
     team2: 'South Africa',
     venue: 'Mercedes-Benz Stadium',
     city: 'Atlanta',
     group: 'Group A',
     stage: 'Group Stage',
   },
-
-  // June 19, 2026
   {
     id: 'm026',
     date: '2026-06-19',
     time: '01:00',
     team1: 'Switzerland',
-    team2: 'TBD',
+    team2: 'Bosnia and Herzegovina',
     venue: 'SoFi Stadium',
     city: 'Los Angeles',
     group: 'Group B',
@@ -332,7 +317,7 @@ const MATCHES = [
     date: '2026-06-19',
     time: '07:00',
     team1: 'Mexico',
-    team2: 'South Korea',
+    team2: 'Korea Republic',
     venue: 'Estadio Akron',
     city: 'Guadalajara',
     group: 'Group A',
@@ -340,17 +325,15 @@ const MATCHES = [
   },
   {
     id: 'm029',
-    date: '2026-06-19',
+    date: '2026-06-20',
     time: '10:00',
-    team1: 'TBD',
+    team1: 'Türkiye',
     team2: 'Paraguay',
     venue: "Levi's Stadium",
     city: 'San Francisco',
     group: 'Group D',
     stage: 'Group Stage',
   },
-
-  // June 20, 2026
   {
     id: 'm030',
     date: '2026-06-20',
@@ -386,7 +369,7 @@ const MATCHES = [
   },
   {
     id: 'm033',
-    date: '2026-06-20',
+    date: '2026-06-21',
     time: '10:00',
     team1: 'Tunisia',
     team2: 'Japan',
@@ -400,20 +383,18 @@ const MATCHES = [
     date: '2026-06-20',
     time: '23:00',
     team1: 'Netherlands',
-    team2: 'TBD',
+    team2: 'Sweden',
     venue: 'NRG Stadium',
     city: 'Houston',
     group: 'Group F',
     stage: 'Group Stage',
   },
-
-  // June 21, 2026
   {
     id: 'm035',
     date: '2026-06-21',
     time: '02:00',
     team1: 'Germany',
-    team2: 'Ivory Coast',
+    team2: "Côte d'Ivoire",
     venue: 'BMO Field',
     city: 'Toronto',
     group: 'Group E',
@@ -441,14 +422,12 @@ const MATCHES = [
     group: 'Group H',
     stage: 'Group Stage',
   },
-
-  // June 22, 2026
   {
     id: 'm038',
     date: '2026-06-22',
     time: '01:00',
     team1: 'Belgium',
-    team2: 'Iran',
+    team2: 'IR Iran',
     venue: 'SoFi Stadium',
     city: 'Los Angeles',
     group: 'Group G',
@@ -459,7 +438,7 @@ const MATCHES = [
     date: '2026-06-22',
     time: '04:00',
     team1: 'Uruguay',
-    team2: 'Cape Verde',
+    team2: 'Cabo Verde',
     venue: 'Hard Rock Stadium',
     city: 'Miami',
     group: 'Group H',
@@ -487,14 +466,12 @@ const MATCHES = [
     group: 'Group J',
     stage: 'Group Stage',
   },
-
-  // June 23, 2026
   {
     id: 'm042',
     date: '2026-06-23',
     time: '03:00',
     team1: 'France',
-    team2: 'TBD',
+    team2: 'Iraq',
     venue: 'Lincoln Financial Field',
     city: 'Philadelphia',
     group: 'Group I',
@@ -533,8 +510,6 @@ const MATCHES = [
     group: 'Group K',
     stage: 'Group Stage',
   },
-
-  // June 24, 2026
   {
     id: 'm046',
     date: '2026-06-24',
@@ -562,14 +537,12 @@ const MATCHES = [
     date: '2026-06-24',
     time: '08:00',
     team1: 'Colombia',
-    team2: 'TBD',
+    team2: 'Congo DR',
     venue: 'Estadio Akron',
     city: 'Guadalajara',
     group: 'Group K',
     stage: 'Group Stage',
   },
-
-  // June 25, 2026
   {
     id: 'm049',
     date: '2026-06-25',
@@ -585,7 +558,7 @@ const MATCHES = [
     id: 'm050',
     date: '2026-06-25',
     time: '01:00',
-    team1: 'TBD',
+    team1: 'Bosnia and Herzegovina',
     team2: 'Qatar',
     venue: 'Lumen Field',
     city: 'Seattle',
@@ -619,7 +592,7 @@ const MATCHES = [
     date: '2026-06-25',
     time: '07:00',
     team1: 'South Africa',
-    team2: 'South Korea',
+    team2: 'Korea Republic',
     venue: 'Estadio BBVA',
     city: 'Monterrey',
     group: 'Group A',
@@ -629,21 +602,19 @@ const MATCHES = [
     id: 'm054',
     date: '2026-06-25',
     time: '07:00',
-    team1: 'TBD',
+    team1: 'Czechia',
     team2: 'Mexico',
     venue: 'Estadio Azteca',
     city: 'Mexico City',
     group: 'Group A',
     stage: 'Group Stage',
   },
-
-  // June 26, 2026
   {
     id: 'm055',
     date: '2026-06-26',
     time: '02:00',
     team1: 'Curaçao',
-    team2: 'Ivory Coast',
+    team2: "Côte d'Ivoire",
     venue: 'Lincoln Financial Field',
     city: 'Philadelphia',
     group: 'Group E',
@@ -676,7 +647,7 @@ const MATCHES = [
     date: '2026-06-26',
     time: '05:00',
     team1: 'Japan',
-    team2: 'TBD',
+    team2: 'Sweden',
     venue: 'AT&T Stadium',
     city: 'Dallas',
     group: 'Group F',
@@ -686,7 +657,7 @@ const MATCHES = [
     id: 'm059',
     date: '2026-06-26',
     time: '08:00',
-    team1: 'TBD',
+    team1: 'Türkiye',
     team2: 'USA',
     venue: 'SoFi Stadium',
     city: 'Los Angeles',
@@ -704,8 +675,6 @@ const MATCHES = [
     group: 'Group D',
     stage: 'Group Stage',
   },
-
-  // June 27, 2026
   {
     id: 'm061',
     date: '2026-06-27',
@@ -722,7 +691,7 @@ const MATCHES = [
     date: '2026-06-27',
     time: '01:00',
     team1: 'Senegal',
-    team2: 'TBD',
+    team2: 'Iraq',
     venue: 'BMO Field',
     city: 'Toronto',
     group: 'Group I',
@@ -732,7 +701,7 @@ const MATCHES = [
     id: 'm063',
     date: '2026-06-27',
     time: '06:00',
-    team1: 'Cape Verde',
+    team1: 'Cabo Verde',
     team2: 'Saudi Arabia',
     venue: 'NRG Stadium',
     city: 'Houston',
@@ -766,14 +735,12 @@ const MATCHES = [
     date: '2026-06-27',
     time: '09:00',
     team1: 'Egypt',
-    team2: 'Iran',
+    team2: 'IR Iran',
     venue: 'Lumen Field',
     city: 'Seattle',
     group: 'Group G',
     stage: 'Group Stage',
   },
-
-  // June 28, 2026
   {
     id: 'm067',
     date: '2026-06-28',
@@ -811,7 +778,7 @@ const MATCHES = [
     id: 'm070',
     date: '2026-06-28',
     time: '05:30',
-    team1: 'TBD',
+    team1: 'Congo DR',
     team2: 'Uzbekistan',
     venue: 'Mercedes-Benz Stadium',
     city: 'Atlanta',
@@ -840,14 +807,12 @@ const MATCHES = [
     group: 'Group J',
     stage: 'Group Stage',
   },
-
-  // ── ROUND OF 32 ──────────────────────────────────────────────
   {
     id: 'm073',
     date: '2026-06-29',
     time: '01:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Group A runners-up',
+    team2: 'Group B runners-up',
     venue: 'SoFi Stadium',
     city: 'Los Angeles',
     group: '',
@@ -855,10 +820,21 @@ const MATCHES = [
   },
   {
     id: 'm074',
+    date: '2026-06-30',
+    time: '02:30',
+    team1: 'Group E winners',
+    team2: 'Group A/B/C/D/F third place',
+    venue: 'Gillette Stadium',
+    city: 'Boston',
+    group: '',
+    stage: 'Round of 32',
+  },
+  {
+    id: 'm076',
     date: '2026-06-29',
     time: '23:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Group C winners',
+    team2: 'Group F runners-up',
     venue: 'NRG Stadium',
     city: 'Houston',
     group: '',
@@ -867,42 +843,31 @@ const MATCHES = [
   {
     id: 'm075',
     date: '2026-06-30',
-    time: '02:30',
-    team1: 'TBD',
-    team2: 'TBD',
-    venue: 'Gillette Stadium',
-    city: 'Boston',
-    group: '',
-    stage: 'Round of 32',
-  },
-  {
-    id: 'm076',
-    date: '2026-06-30',
     time: '07:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Group F winners',
+    team2: 'Group C runners-up',
     venue: 'Estadio BBVA',
     city: 'Monterrey',
     group: '',
     stage: 'Round of 32',
   },
   {
-    id: 'm077',
+    id: 'm078',
     date: '2026-06-30',
     time: '23:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Group E runners-up',
+    team2: 'Group I runners-up',
     venue: 'AT&T Stadium',
     city: 'Dallas',
     group: '',
     stage: 'Round of 32',
   },
   {
-    id: 'm078',
+    id: 'm077',
     date: '2026-07-01',
     time: '03:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Group I winners',
+    team2: 'Group C/D/F/G/H third place',
     venue: 'MetLife Stadium',
     city: 'New York–New Jersey',
     group: '',
@@ -912,8 +877,8 @@ const MATCHES = [
     id: 'm079',
     date: '2026-07-01',
     time: '07:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Group A winners',
+    team2: 'Group C/E/F/H/I third place',
     venue: 'Estadio Azteca',
     city: 'Mexico City',
     group: '',
@@ -923,52 +888,52 @@ const MATCHES = [
     id: 'm080',
     date: '2026-07-01',
     time: '22:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Group L winners',
+    team2: 'Group E/H/I/J/K third place',
     venue: 'Mercedes-Benz Stadium',
     city: 'Atlanta',
     group: '',
     stage: 'Round of 32',
   },
   {
-    id: 'm081',
+    id: 'm082',
     date: '2026-07-02',
     time: '02:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Group G winners',
+    team2: 'Group A/E/H/I/J third place',
     venue: 'Lumen Field',
     city: 'Seattle',
     group: '',
     stage: 'Round of 32',
   },
   {
-    id: 'm082',
+    id: 'm081',
     date: '2026-07-02',
     time: '06:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Group D winners',
+    team2: 'Group B/E/F/I/J third place',
     venue: "Levi's Stadium",
     city: 'San Francisco',
     group: '',
     stage: 'Round of 32',
   },
   {
-    id: 'm083',
+    id: 'm084',
     date: '2026-07-03',
     time: '01:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Group H winners',
+    team2: 'Group J runners-up',
     venue: 'SoFi Stadium',
     city: 'Los Angeles',
     group: '',
     stage: 'Round of 32',
   },
   {
-    id: 'm084',
+    id: 'm083',
     date: '2026-07-03',
     time: '05:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Group K runners-up',
+    team2: 'Group L runners-up',
     venue: 'BMO Field',
     city: 'Toronto',
     group: '',
@@ -978,65 +943,63 @@ const MATCHES = [
     id: 'm085',
     date: '2026-07-03',
     time: '09:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Group B winners',
+    team2: 'Group E/F/G/I/J third place',
     venue: 'BC Place',
     city: 'Vancouver',
     group: '',
     stage: 'Round of 32',
   },
   {
-    id: 'm086',
+    id: 'm088',
     date: '2026-07-04',
     time: '00:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Group D runners-up',
+    team2: 'Group G runners-up',
     venue: 'AT&T Stadium',
     city: 'Dallas',
     group: '',
     stage: 'Round of 32',
   },
   {
-    id: 'm087',
+    id: 'm086',
     date: '2026-07-04',
     time: '04:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Group J winners',
+    team2: 'Group H runners-up',
     venue: 'Hard Rock Stadium',
     city: 'Miami',
     group: '',
     stage: 'Round of 32',
   },
   {
-    id: 'm088',
+    id: 'm087',
     date: '2026-07-04',
     time: '07:30',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Group K winners',
+    team2: 'Group D/E/I/J/L third place',
     venue: 'Arrowhead Stadium',
     city: 'Kansas City',
     group: '',
     stage: 'Round of 32',
   },
-
-  // ── ROUND OF 16 ──────────────────────────────────────────────
   {
-    id: 'm089',
+    id: 'm090',
     date: '2026-07-04',
     time: '23:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Winner Match 73',
+    team2: 'Winner Match 75',
     venue: 'NRG Stadium',
     city: 'Houston',
     group: '',
     stage: 'Round of 16',
   },
   {
-    id: 'm090',
+    id: 'm089',
     date: '2026-07-05',
     time: '03:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Winner Match 74',
+    team2: 'Winner Match 77',
     venue: 'Lincoln Financial Field',
     city: 'Philadelphia',
     group: '',
@@ -1046,8 +1009,8 @@ const MATCHES = [
     id: 'm091',
     date: '2026-07-06',
     time: '02:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Winner Match 76',
+    team2: 'Winner Match 78',
     venue: 'MetLife Stadium',
     city: 'New York–New Jersey',
     group: '',
@@ -1057,8 +1020,8 @@ const MATCHES = [
     id: 'm092',
     date: '2026-07-06',
     time: '06:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Winner Match 79',
+    team2: 'Winner Match 80',
     venue: 'Estadio Azteca',
     city: 'Mexico City',
     group: '',
@@ -1068,8 +1031,8 @@ const MATCHES = [
     id: 'm093',
     date: '2026-07-07',
     time: '01:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Winner Match 83',
+    team2: 'Winner Match 84',
     venue: 'AT&T Stadium',
     city: 'Dallas',
     group: '',
@@ -1079,8 +1042,8 @@ const MATCHES = [
     id: 'm094',
     date: '2026-07-07',
     time: '06:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Winner Match 81',
+    team2: 'Winner Match 82',
     venue: 'Lumen Field',
     city: 'Seattle',
     group: '',
@@ -1090,8 +1053,8 @@ const MATCHES = [
     id: 'm095',
     date: '2026-07-07',
     time: '22:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Winner Match 86',
+    team2: 'Winner Match 88',
     venue: 'Mercedes-Benz Stadium',
     city: 'Atlanta',
     group: '',
@@ -1101,21 +1064,19 @@ const MATCHES = [
     id: 'm096',
     date: '2026-07-08',
     time: '02:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Winner Match 85',
+    team2: 'Winner Match 87',
     venue: 'BC Place',
     city: 'Vancouver',
     group: '',
     stage: 'Round of 16',
   },
-
-  // ── QUARTERFINALS ────────────────────────────────────────────
   {
     id: 'm097',
     date: '2026-07-10',
     time: '02:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Winner Match 89',
+    team2: 'Winner Match 90',
     venue: 'Gillette Stadium',
     city: 'Boston',
     group: '',
@@ -1125,8 +1086,8 @@ const MATCHES = [
     id: 'm098',
     date: '2026-07-11',
     time: '01:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Winner Match 93',
+    team2: 'Winner Match 94',
     venue: 'SoFi Stadium',
     city: 'Los Angeles',
     group: '',
@@ -1136,8 +1097,8 @@ const MATCHES = [
     id: 'm099',
     date: '2026-07-12',
     time: '03:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Winner Match 91',
+    team2: 'Winner Match 92',
     venue: 'Hard Rock Stadium',
     city: 'Miami',
     group: '',
@@ -1147,21 +1108,19 @@ const MATCHES = [
     id: 'm100',
     date: '2026-07-12',
     time: '07:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Winner Match 95',
+    team2: 'Winner Match 96',
     venue: 'Arrowhead Stadium',
     city: 'Kansas City',
     group: '',
     stage: 'Quarterfinals',
   },
-
-  // ── SEMIFINALS ───────────────────────────────────────────────
   {
     id: 'm101',
     date: '2026-07-15',
     time: '01:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Winner Match 97',
+    team2: 'Winner Match 98',
     venue: 'AT&T Stadium',
     city: 'Dallas',
     group: '',
@@ -1171,34 +1130,30 @@ const MATCHES = [
     id: 'm102',
     date: '2026-07-16',
     time: '01:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Winner Match 99',
+    team2: 'Winner Match 100',
     venue: 'Mercedes-Benz Stadium',
     city: 'Atlanta',
     group: '',
     stage: 'Semifinals',
   },
-
-  // ── THIRD PLACE PLAY-OFF ─────────────────────────────────────
   {
     id: 'm103',
     date: '2026-07-19',
     time: '03:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Runner-up Match 101',
+    team2: 'Runner-up Match 102',
     venue: 'Hard Rock Stadium',
     city: 'Miami',
     group: '',
     stage: 'Third Place Play-off',
   },
-
-  // ── FINAL ────────────────────────────────────────────────────
   {
     id: 'm104',
     date: '2026-07-20',
     time: '01:00',
-    team1: 'TBD',
-    team2: 'TBD',
+    team1: 'Winner Match 101',
+    team2: 'Winner Match 102',
     venue: 'MetLife Stadium',
     city: 'New York–New Jersey',
     group: '',
@@ -1207,14 +1162,23 @@ const MATCHES = [
 ];
 
 // ═══════════════════════════════════════════════════════════════════
+//  FIX: CHRONOLOGICAL SORTING
+// ═══════════════════════════════════════════════════════════════════
+
+// Sort all matches globally so the UI renders chronologically
+MATCHES.sort((a, b) => {
+  const datetimeA = `${a.date}T${a.time}`;
+  const datetimeB = `${b.date}T${b.time}`;
+  return datetimeA.localeCompare(datetimeB);
+});
+
+// ═══════════════════════════════════════════════════════════════════
 //  STATE
 // ═══════════════════════════════════════════════════════════════════
 
-let streamLinks = {};
-let isAdminLoggedIn = false;
 let currentView = 'schedule';
 let selectedDate = null;
-let currentMatchId = null;
+let hlsInstance = null;
 
 // ═══════════════════════════════════════════════════════════════════
 //  DATE/TIME AND FLAG HELPERS (Deterministically BDT, UTC+6)
@@ -1309,6 +1273,19 @@ function isLive(bdtDate, bdtTime) {
   return now >= kickoff && now <= end;
 }
 
+// Check if the match has concluded (past its 90-minute broadcast window)
+function isMatchOver(bdtDate, bdtTime) {
+  // Construct the exact BDT kickoff timestamp
+  const kickoffStr = `${bdtDate}T${bdtTime}:00+06:00`;
+  const kickoffMs = new Date(kickoffStr).getTime();
+
+  // Get current exact time
+  const nowMs = new Date().getTime();
+
+  // Is current time >= kickoff + 90 minutes?
+  return nowMs >= kickoffMs + 90 * 60000;
+}
+
 // Resolve team flag emoji dynamically
 function getTeamFlag(team) {
   if (!team) return '⚽';
@@ -1379,63 +1356,6 @@ function getTeamFlag(team) {
   if (name.includes('colombia')) return '🇨🇴';
   return '⚽';
 }
-
-// ═══════════════════════════════════════════════════════════════════
-//  API INTEGRATION
-// ═══════════════════════════════════════════════════════════════════
-
-// Fetch links from Express backend database
-async function loadLinks() {
-  try {
-    const res = await fetch('/api/links');
-    const result = await res.json();
-    if (result.ok && result.links) {
-      streamLinks = result.links;
-      renderSchedule();
-    }
-  } catch (err) {
-    console.error('Error loading stream links from API:', err);
-  }
-}
-
-// Save all links from the admin panel to the Express backend database
-window.saveAllLinks = async function () {
-  const inputs = document.querySelectorAll('.admin-url-input');
-  const payload = {};
-  inputs.forEach((input) => {
-    const id = input.dataset.matchId;
-    const val = input.value.trim();
-    payload[id] = val; // Empty strings tell the backend to delete the link
-  });
-
-  try {
-    const res = await fetch('/api/links', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    const result = await res.json();
-    if (result.ok) {
-      // Re-hydrate local cache
-      for (const [id, val] of Object.entries(payload)) {
-        if (val) {
-          streamLinks[id] = val;
-        } else {
-          delete streamLinks[id];
-        }
-      }
-      const msg = document.getElementById('admin-saved-msg');
-      msg.textContent = '✅ Saved successfully!';
-      msg.style.display = 'block';
-      setTimeout(() => (msg.style.display = 'none'), 3000);
-      renderSchedule();
-    } else {
-      alert('Error saving: ' + result.error);
-    }
-  } catch (err) {
-    alert('Error saving: ' + err.message);
-  }
-};
 
 // ═══════════════════════════════════════════════════════════════════
 //  HELPERS & RENDERERS
@@ -1544,8 +1464,6 @@ function buildDateFilter(dates) {
 // ═══════════════════════════════════════════════════════════════════
 
 function createMatchCard(match) {
-  const link = streamLinks[match.id] || '';
-  const hasStream = link.length > 0;
   const live = isLive(match.date, match.time);
   const displayTime = formatBdtTime(match.time);
   const stageColor = getStageColor(match.stage);
@@ -1553,23 +1471,47 @@ function createMatchCard(match) {
   const flag1 = getTeamFlag(match.team1);
   const flag2 = getTeamFlag(match.team2);
 
+  // TEMPORAL CHECK: Evaluate match status based on time and date
+  const todayStr = getBdtTodayStr();
+  const isFutureMatch = match.date > todayStr;
+  const isOver = isMatchOver(match.date, match.time);
+  const isActionable = !isOver && !isFutureMatch;
+
   const card = document.createElement('div');
+
+  // Only add interactive classes if it is actionable
   card.className =
-    'match-card' + (hasStream ? ' has-stream' : '') + (live ? ' is-live' : '');
-  card.setAttribute('role', 'button');
-  card.setAttribute('tabindex', '0');
-  card.setAttribute(
-    'aria-label',
-    `${match.team1} vs ${match.team2} – Click to watch`,
-  );
+    'match-card' +
+    (isActionable ? ' has-stream' : '') +
+    (live ? ' is-live' : '');
+
+  if (isActionable) {
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute(
+      'aria-label',
+      `${match.team1} vs ${match.team2} – Click to watch`,
+    );
+  } else {
+    card.style.cursor = 'default';
+  }
   card.dataset.matchId = match.id;
+
+  let indicatorHtml = '';
+  if (isOver) {
+    indicatorHtml = `<div class="stream-indicator" style="color: var(--text-muted); opacity: 0.6;">Event Ended</div>`;
+  } else if (isFutureMatch) {
+    indicatorHtml = `<div class="stream-indicator upcoming" style="color: var(--gold); border: 1px solid var(--border-gold); background: rgba(245, 197, 24, 0.1);">Upcoming</div>`;
+  } else {
+    indicatorHtml = `<div class="stream-indicator available">▶ Watch Live</div>`;
+  }
 
   card.innerHTML = `
     <div class="card-top">
       <div class="card-stage" style="color:${stageColor};border-color:${stageColor}22">${match.stage}${match.group ? ` · ${match.group}` : ''}</div>
       <div class="card-time">
         ${live ? '<span class="live-badge">● LIVE</span>' : ''}
-        ${displayTime}
+        ${isOver ? '<span style="color: var(--text-muted);">FT</span>' : displayTime}
       </div>
     </div>
     <div class="card-teams">
@@ -1578,7 +1520,11 @@ function createMatchCard(match) {
         <div class="team-name">${match.team1}</div>
       </div>
       <div class="vs-divider">
-        <span class="vs-text">VS</span>
+        ${
+          match.score1 !== undefined && match.score2 !== undefined
+            ? `<span class="match-score">${match.score1} - ${match.score2}</span>`
+            : `<span class="vs-text">VS</span>`
+        }
       </div>
       <div class="team">
         <div class="team-flag">${flag2}</div>
@@ -1590,16 +1536,17 @@ function createMatchCard(match) {
         <span>📍</span>
         <span>${match.venue !== 'TBD' ? match.city : 'Venue TBD'}</span>
       </div>
-      <div class="stream-indicator ${hasStream ? 'available' : 'unavailable'}">
-        ${hasStream ? '▶ Watch' : '🔒 Soon'}
-      </div>
+      ${indicatorHtml}
     </div>
   `;
 
-  card.addEventListener('click', () => openStreamModal(match));
-  card.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') openStreamModal(match);
-  });
+  // Only bind memory-consuming event listeners if the match is actionable
+  if (isActionable) {
+    card.addEventListener('click', () => openStreamModal(match));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') openStreamModal(match);
+    });
+  }
 
   return card;
 }
@@ -1660,12 +1607,10 @@ function renderSchedule() {
 }
 
 // ═══════════════════════════════════════════════════════════════════
-//  STREAM MODAL
+//  STREAM MODAL  (inline HLS player)
 // ═══════════════════════════════════════════════════════════════════
 
 function openStreamModal(match) {
-  currentMatchId = match.id;
-  const link = streamLinks[match.id] || '';
   const displayTime = formatBdtTime(match.time);
   const displayDate = formatBdtDate(match.date);
 
@@ -1680,43 +1625,122 @@ function openStreamModal(match) {
     ${match.group ? `<span>·</span><span>${match.group}</span>` : ''}
   `;
 
-  const vlcBtn = document.getElementById('vlc-btn');
-  const urlBox = document.getElementById('stream-url-box');
-  const urlText = document.getElementById('stream-url-text');
-  const noStream = document.getElementById('no-stream-msg');
-  const desc = document.getElementById('modal-desc');
+  // Show URL in box
+  document.getElementById('stream-url-text').textContent = STREAM_URL;
+  // Set fallback link
+  const openLink = document.getElementById('open-stream-link');
+  if (openLink) openLink.href = STREAM_URL;
 
-  if (link) {
-    const vlcUrl = makeVlcUrl(link);
-    vlcBtn.href = vlcUrl;
-    vlcBtn.style.display = 'flex';
-    urlBox.style.display = 'flex';
-    urlText.textContent = link;
-    noStream.style.display = 'none';
-    desc.style.display = 'block';
-    desc.textContent =
-      'Tap the button below to open this match in VLC Media Player';
+  // Boot HLS player
+  const video = document.getElementById('live-player');
+  const loading = document.getElementById('player-loading');
+  const errEl = document.getElementById('player-error');
+
+  // Destroy any previous hls instance
+  if (hlsInstance) {
+    hlsInstance.destroy();
+    hlsInstance = null;
+  }
+
+  loading.style.display = 'flex';
+  errEl.style.display = 'none';
+  video.style.display = 'none';
+
+  if (Hls.isSupported()) {
+    let triedProxy = false;
+
+    const initHls = (sourceUrl, useProxy) => {
+      if (hlsInstance) {
+        hlsInstance.destroy();
+        hlsInstance = null;
+      }
+
+      const hlsConfig = {
+        enableWorker: true,
+        lowLatencyMode: true,
+      };
+
+      if (useProxy) {
+        hlsConfig.xhrSetup = function (xhr, url) {
+          if (!url.startsWith('/proxy?url=')) {
+            xhr.open('GET', '/proxy?url=' + encodeURIComponent(url), true);
+          }
+        };
+      }
+
+      hlsInstance = new Hls(hlsConfig);
+      hlsInstance.loadSource(sourceUrl);
+      hlsInstance.attachMedia(video);
+
+      hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
+        loading.style.display = 'none';
+        video.style.display = 'block';
+        video.play().catch(() => {});
+      });
+
+      hlsInstance.on(Hls.Events.ERROR, (event, data) => {
+        console.warn('[HLS error]', data);
+        if (data.fatal) {
+          if (data.type === Hls.ErrorTypes.NETWORK && !triedProxy) {
+            console.log(
+              'Network/CORS error loading stream directly. Retrying with local proxy...',
+            );
+            triedProxy = true;
+            initHls(STREAM_URL, true);
+          } else {
+            loading.style.display = 'none';
+            errEl.style.display = 'flex';
+          }
+        }
+      });
+    };
+
+    // Load direct by default
+    initHls(STREAM_URL, false);
+  } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+    // Native HLS (Safari / iOS)
+    video.src = STREAM_URL;
+    video.addEventListener(
+      'loadedmetadata',
+      () => {
+        loading.style.display = 'none';
+        video.style.display = 'block';
+        video.play().catch(() => {});
+      },
+      { once: true },
+    );
+    video.addEventListener(
+      'error',
+      () => {
+        loading.style.display = 'none';
+        errEl.style.display = 'flex';
+      },
+      { once: true },
+    );
   } else {
-    vlcBtn.style.display = 'none';
-    urlBox.style.display = 'none';
-    noStream.style.display = 'block';
-    desc.style.display = 'none';
+    loading.style.display = 'none';
+    errEl.style.display = 'flex';
   }
 
   document.getElementById('stream-modal').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
 
-function makeVlcUrl(rawUrl) {
-  if (rawUrl.startsWith('vlc://')) return rawUrl;
-  // If it's a relative URL or normal HTTP/HTTPS URL, remove protocol prefix and prepend vlc://
-  return 'vlc://' + rawUrl.replace(/^https?:\/\//, '');
-}
-
 function closeStreamModal() {
+  // Stop and clean up player
+  const video = document.getElementById('live-player');
+  video.pause();
+  if (hlsInstance) {
+    hlsInstance.destroy();
+    hlsInstance = null;
+  }
+  video.src = '';
+  video.style.display = 'none';
+  document.getElementById('player-loading').style.display = 'flex';
+  document.getElementById('player-error').style.display = 'none';
+
   document.getElementById('stream-modal').classList.remove('open');
   document.body.style.overflow = '';
-  currentMatchId = null;
 }
 
 window.copyStreamUrl = function () {
@@ -1741,125 +1765,6 @@ window.copyStreamUrl = function () {
       document.body.removeChild(ta);
     });
 };
-
-// ═══════════════════════════════════════════════════════════════════
-//  ADMIN PANEL
-// ═══════════════════════════════════════════════════════════════════
-
-window.adminLogin = function () {
-  const pw = document.getElementById('admin-password-input').value;
-  if (pw === ADMIN_PASSWORD) {
-    isAdminLoggedIn = true;
-    document.getElementById('admin-login-section').style.display = 'none';
-    document.getElementById('admin-panel-section').style.display = 'block';
-    buildAdminMatchList(MATCHES);
-  } else {
-    const err = document.getElementById('admin-error');
-    err.style.display = 'block';
-    setTimeout(() => (err.style.display = 'none'), 3000);
-  }
-};
-
-window.adminLogout = function () {
-  isAdminLoggedIn = false;
-  document.getElementById('admin-login-section').style.display = 'block';
-  document.getElementById('admin-panel-section').style.display = 'none';
-  document.getElementById('admin-password-input').value = '';
-  closeAdminModal();
-};
-
-function buildAdminMatchList(matches) {
-  const list = document.getElementById('admin-matches-list');
-  list.innerHTML = '';
-
-  for (const m of matches) {
-    const displayDate = formatBdtDate(m.date);
-    const displayTime = formatBdtTime(m.time);
-    const currentLink = streamLinks[m.id] || '';
-    const f1 = getTeamFlag(m.team1);
-    const f2 = getTeamFlag(m.team2);
-
-    const row = document.createElement('div');
-    row.className = 'admin-match-row';
-    row.dataset.search =
-      `${m.team1} ${m.team2} ${m.city} ${m.group} ${m.stage}`.toLowerCase();
-
-    row.innerHTML = `
-      <div class="admin-match-label">
-        <span class="admin-match-name">${f1} ${m.team1} vs ${m.team2} ${f2}</span>
-        <span class="admin-match-date">${displayDate} · ${displayTime}</span>
-      </div>
-      <input type="url" class="admin-url-input" data-match-id="${m.id}" placeholder="Paste M3U / stream URL here..." value="${currentLink}" />
-    `;
-
-    list.appendChild(row);
-  }
-}
-
-window.filterAdminMatches = function () {
-  const q = document.getElementById('admin-search-input').value.toLowerCase();
-  const rows = document.querySelectorAll('.admin-match-row');
-  rows.forEach((row) => {
-    row.style.display = row.dataset.search.includes(q) ? 'flex' : 'none';
-  });
-};
-
-window.exportLinks = function () {
-  const data = JSON.stringify(streamLinks, null, 2);
-  const blob = new Blob([data], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'wc2026-stream-links.json';
-  a.click();
-  URL.revokeObjectURL(url);
-};
-
-window.importLinks = function (event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = async (e) => {
-    try {
-      const data = JSON.parse(e.target.result);
-      // We will perform a merge in payload
-      const payload = { ...streamLinks, ...data };
-
-      const res = await fetch('/api/links', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      const result = await res.json();
-      if (result.ok) {
-        streamLinks = payload;
-        buildAdminMatchList(MATCHES);
-        renderSchedule();
-        alert('✅ Stream links imported and saved to database successfully!');
-      } else {
-        alert('❌ Error importing to database: ' + result.error);
-      }
-    } catch (err) {
-      alert('❌ Invalid JSON file. Please check the format.');
-    }
-  };
-  reader.readAsText(file);
-};
-
-function openAdminModal() {
-  document.getElementById('admin-modal').classList.add('open');
-  document.body.style.overflow = 'hidden';
-  if (isAdminLoggedIn) {
-    document.getElementById('admin-login-section').style.display = 'none';
-    document.getElementById('admin-panel-section').style.display = 'block';
-    buildAdminMatchList(MATCHES);
-  }
-}
-
-function closeAdminModal() {
-  document.getElementById('admin-modal').classList.remove('open');
-  document.body.style.overflow = '';
-}
 
 // ═══════════════════════════════════════════════════════════════════
 //  NAV / VIEW SWITCHING
@@ -1917,13 +1822,79 @@ function renderTodayView() {
 }
 
 // ═══════════════════════════════════════════════════════════════════
+//  FETCH ESPN SCORES
+// ═══════════════════════════════════════════════════════════════════
+
+const ESPN_TEAM_MAP = {
+  'Korea Republic': 'South Korea',
+  'Bosnia and Herzegovina': 'Bosnia-Herzegovina',
+  USA: 'United States',
+  'Cabo Verde': 'Cape Verde',
+  'IR Iran': 'Iran',
+  "Côte d'Ivoire": 'Ivory Coast',
+};
+
+function normalizeTeamName(name) {
+  return ESPN_TEAM_MAP[name] || name;
+}
+
+async function fetchMatchScores() {
+  try {
+    const todayStr = getBdtTodayStr().replace(/-/g, '');
+    const res = await fetch(
+      `https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/scoreboard?dates=20260611-${todayStr}&limit=200`,
+    );
+    const data = await res.json();
+
+    const scoreMap = {};
+    data.events.forEach((event) => {
+      if (event.status.type.completed) {
+        const comp = event.competitions[0];
+        const teamA = comp.competitors[0].team.displayName;
+        const scoreA = comp.competitors[0].score;
+        const teamB = comp.competitors[1].team.displayName;
+        const scoreB = comp.competitors[1].score;
+
+        const key = [teamA, teamB].sort().join('::');
+        scoreMap[key] = {
+          [teamA]: scoreA,
+          [teamB]: scoreB,
+        };
+      }
+    });
+
+    let updated = false;
+    MATCHES.forEach((match) => {
+      if (isMatchOver(match.date, match.time)) {
+        const norm1 = normalizeTeamName(match.team1);
+        const norm2 = normalizeTeamName(match.team2);
+        const key = [norm1, norm2].sort().join('::');
+
+        if (scoreMap[key]) {
+          match.score1 = scoreMap[key][norm1];
+          match.score2 = scoreMap[key][norm2];
+          updated = true;
+        }
+      }
+    });
+
+    if (updated) {
+      if (currentView === 'schedule') {
+        renderSchedule();
+      } else if (currentView === 'today') {
+        renderTodayView();
+      }
+    }
+  } catch (err) {
+    console.error('Failed to fetch match scores:', err);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
 //  EVENT LISTENERS & STARTUP
 // ═══════════════════════════════════════════════════════════════════
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Load links from Express DB
-  loadLinks();
-
   // Countdown timer
   updateCountdown();
   setInterval(updateCountdown, 1000);
@@ -1933,6 +1904,9 @@ document.addEventListener('DOMContentLoaded', () => {
   buildDateFilter(dates);
   renderSchedule();
 
+  // Fetch scores asynchronously so it doesn't block UI
+  fetchMatchScores();
+
   // Nav tabs
   document.querySelectorAll('.nav-tab[data-view]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1941,41 +1915,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Admin buttons
-  document
-    .getElementById('admin-nav-btn')
-    .addEventListener('click', openAdminModal);
-  document
-    .getElementById('admin-modal-close')
-    .addEventListener('click', closeAdminModal);
-
   // Stream modal close
   document
     .getElementById('modal-close')
     .addEventListener('click', closeStreamModal);
 
-  // Click outside modal overlays to close
+  // Click outside modal overlay to close
   document.getElementById('stream-modal').addEventListener('click', (e) => {
     if (e.target === document.getElementById('stream-modal'))
       closeStreamModal();
   });
-  document.getElementById('admin-modal').addEventListener('click', (e) => {
-    if (e.target === document.getElementById('admin-modal')) closeAdminModal();
-  });
 
-  // ESC key to close modals
+  // ESC key to close modal
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeStreamModal();
-      closeAdminModal();
-    }
+    if (e.key === 'Escape') closeStreamModal();
   });
-
-  // Admin login via Enter key
-  document
-    .getElementById('admin-password-input')
-    .addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') adminLogin();
-    });
-
 });

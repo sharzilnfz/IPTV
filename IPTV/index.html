@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Root IT System">
+    <title>TV MAMA - Root IT System</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0b0f19">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="/logo.svg">
+
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('Service Worker Registered Successfully!', reg.scope))
+            .catch(err => console.error('Service Worker Registration Failed:', err));
+        });
+      }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">TV MAMA <span class="highlight">FIFA WORLD CUP 2026 LIVE</span></div>
+    <div class="controls-group">
+        <button id="fsBtn" class="btn-action btn-fullscreen" onclick="toggleFullscreen()">FULLSCREEN (OK)</button>
+        <button class="btn-action" onclick="shareMe()">SHARE STREAM</button>
+    </div>
+    <p>খেলা শুরুর আগেই খেলা দেখার মতো চ্যানেল রানিং পাবেন</p>
+</header>
+
+<main>
+    <div class="player-section">
+        <div id="playing-now" style="font-size: 1.3rem; font-weight: 700; color: var(--primary);">Loading Channels...</div>
+        
+        <div class="video-container" id="videoContainer">
+            <div id="audioOverlay" class="audio-alert-overlay" style="display: none;">
+                <button id="audioPromptBtn" class="audio-alert-btn" onclick="unlockAudio()">CLICK TO UNMUTE AUDIO</button>
+            </div>
+            <video id="video" preload="auto" playsinline crossorigin="anonymous"></video>
+        </div>
+
+        <div class="ad-container">
+            <div class="ad-label">Sponsored</div>
+            <div class="ad-track">
+                <div class="ad-track">
+                    <a href="https://wa.me/8801716990102?text=%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%E0%A6%B0%20%E0%A6%86%E0%A6%AE%20%E0%A6%B9%E0%A6%AC%E0%A7%87%E0%A7%8F" target="_blank" rel="noopener noreferrer">
+                        <img src="/advertise/adv1.png" alt="Ad 1">
+                    </a>
+                    <a href="https://wa.me/8801716990102?text=%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%E0%A6%B0%20%E0%A6%86%E0%A6%AE%20%E0%A6%B9%E0%A6%AC%E0%A7%87%E0%A7%8F" target="_blank" rel="noopener noreferrer">
+                        <img src="/advertise/adv1.png" alt="Ad 1">
+                    </a>
+                    <a href="https://wa.me/8801716990102?text=%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%E0%A6%B0%20%E0%A6%86%E0%A6%AE%20%E0%A6%B9%E0%A6%AC%E0%A7%87%E0%A7%8F" target="_blank" rel="noopener noreferrer">
+                        <img src="/advertise/adv1.png" alt="Ad 1">
+                    </a>
+
+                    <a href="https://wa.me/8801716990102?text=%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%E0%A6%B0%20%E0%A6%86%E0%A6%AE%20%E0%A6%B9%E0%A6%AC%E0%A7%87%E0%A7%8F" target="_blank" rel="noopener noreferrer">
+                        <img src="/advertise/adv1.png" alt="Ad 1 Dupe">
+                    </a>
+                    <a href="https://wa.me/8801716990102?text=%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%E0%A6%B0%20%E0%A6%86%E0%A6%AE%20%E0%A6%B9%E0%A6%AC%E0%A7%87%E0%A7%8F" target="_blank" rel="noopener noreferrer">
+                        <img src="/advertise/adv1.png" alt="Ad 1 Dupe">
+                    </a>
+                    <a href="https://wa.me/8801716990102?text=%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B6%E0%A6%BE%E0%A6%B9%E0%A7%80%E0%A6%B0%20%E0%A6%86%E0%A6%AE%20%E0%A6%B9%E0%A6%AC%E0%A7%87%E0%A7%8F" target="_blank" rel="noopener noreferrer">
+                        <img src="/advertise/adv1.png" alt="Ad 1 Dupe">
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="sidebar">
+        <div class="sidebar-title">Scroll or Search<br>We also support tv remote 123 buttons</div>
+        
+        <div class="sidebar-search">
+            <input type="text" id="chSearch" class="search-input" placeholder="Search channel name..." oninput="filterChannels()">
+        </div>
+        
+        <div class="ch-list" id="channelList"></div>
+    </div>
+</main>
+
+<footer>
+    <div>Powered by: <b>Root IT System</b></div>
+    <div id="liveClock"></div>
+    <div class="hit-counter">
+        <div align="center"><a href="https://www.counter12.com"><img src="https://www.counter12.com/img-Yd9B4Z9Z12yB0ZY4-3.gif" border="0" alt="counter"></a></div>
+    </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
